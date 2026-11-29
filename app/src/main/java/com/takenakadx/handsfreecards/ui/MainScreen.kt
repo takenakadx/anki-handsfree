@@ -56,6 +56,7 @@ import com.takenakadx.handsfreecards.review.ReviewViewModel
 import com.takenakadx.handsfreecards.review.Settings
 import com.takenakadx.handsfreecards.review.SpeechLanguage
 import com.takenakadx.handsfreecards.review.UiState
+import com.takenakadx.handsfreecards.voice.OtherAudio
 import com.takenakadx.handsfreecards.voice.VoiceCommand
 import kotlin.math.roundToInt
 
@@ -197,6 +198,31 @@ private fun SettingsPanel(
             value = s.speechRate,
             onValueChange = { v -> onChange { it.copy(speechRate = (v * 10).roundToInt() / 10f) } },
             valueRange = 0.5f..2.0f,
+        )
+        Text("読み上げの音量: ${(s.speechVolume * 100).roundToInt()}%")
+        Slider(
+            value = s.speechVolume,
+            onValueChange = { v -> onChange { it.copy(speechVolume = (v * 10).roundToInt() / 10f) } },
+            valueRange = 0.1f..1.0f,
+            steps = 8,
+        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("読み上げ中の音楽など", Modifier.weight(1f))
+            var open by remember { mutableStateOf(false) }
+            OutlinedButton(onClick = { open = true }) { Text(s.otherAudio.label) }
+            DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
+                OtherAudio.entries.forEach { mode ->
+                    DropdownMenuItem(
+                        text = { Text(mode.label) },
+                        onClick = { onChange { it.copy(otherAudio = mode) }; open = false },
+                    )
+                }
+            }
+        }
+        Text(
+            "音楽を聴きながら使うとき、読み上げが聞こえにくければ「小さくする」にすると、" +
+                "読み上げている間だけ音楽の音量が下がります。",
+            style = MaterialTheme.typography.bodySmall,
         )
         SwitchRow("操作しなければ自動で答えを読み上げる", s.autoReveal) { v -> onChange { it.copy(autoReveal = v) } }
         if (s.autoReveal) {

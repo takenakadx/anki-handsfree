@@ -359,8 +359,14 @@ class ReviewViewModel(app: Application) : AndroidViewModel(app) {
         say("反応がないので一時停止します。")
     }
 
+    /** 設定の速度・音量・他のアプリの音の扱いで読み上げる */
+    private suspend fun speak(text: String, language: SpeechLanguage) {
+        val s = _state.value.settings
+        speaker.speak(text, language.locale, s.speechRate, s.speechVolume, s.otherAudio)
+    }
+
     private suspend fun say(text: String) {
-        speaker.speak(text, SpeechLanguage.JAPANESE.locale, _state.value.settings.speechRate)
+        speak(text, SpeechLanguage.JAPANESE)
     }
 
     /**
@@ -373,7 +379,7 @@ class ReviewViewModel(app: Application) : AndroidViewModel(app) {
     private suspend fun speakAndAwait(text: String?, language: SpeechLanguage, timeoutMs: Long?): VoiceCommand? =
         coroutineScope {
             val afterSpeech = async {
-                if (text != null) speaker.speak(text, language.locale, _state.value.settings.speechRate)
+                if (text != null) speak(text, language)
                 if (_state.value.settings.voiceCommands) {
                     withTimeoutOrNull(timeoutMs ?: VOICE_IDLE_LIMIT_MS) { listenUntilCommand() }
                 } else if (timeoutMs != null) {

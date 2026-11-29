@@ -1,6 +1,7 @@
 package com.takenakadx.handsfreecards.review
 
 import android.content.Context
+import com.takenakadx.handsfreecards.voice.OtherAudio
 import java.util.Locale
 
 enum class SpeechLanguage(val label: String, val locale: Locale) {
@@ -25,6 +26,10 @@ data class Settings(
     /** 音声コマンドを聞き取る言語 */
     val commandLanguage: SpeechLanguage = SpeechLanguage.JAPANESE,
     val speechRate: Float = 1.0f,
+    /** 読み上げの音量（メディアの音量に対する割合） */
+    val speechVolume: Float = 1.0f,
+    /** 読み上げ中、音楽など他のアプリの音をどうするか */
+    val otherAudio: OtherAudio = OtherAudio.DUCK,
     /** 問題を読み上げた後、一定時間操作がなければ自動で答えを読み上げる */
     val autoReveal: Boolean = false,
     /** 自動で答えを出すまでの秒数 */
@@ -45,6 +50,10 @@ class SettingsStore(context: Context) {
             voiceCommands = prefs.getBoolean("voiceCommands", d.voiceCommands),
             commandLanguage = lang("commandLanguage", d.commandLanguage),
             speechRate = prefs.getFloat("speechRate", d.speechRate),
+            speechVolume = prefs.getFloat("speechVolume", d.speechVolume),
+            otherAudio = prefs.getString("otherAudio", null)
+                ?.let { name -> OtherAudio.entries.firstOrNull { it.name == name } }
+                ?: d.otherAudio,
             autoReveal = prefs.getBoolean("autoReveal", d.autoReveal),
             thinkSeconds = prefs.getInt("thinkSeconds", d.thinkSeconds),
             confirmGrade = prefs.getBoolean("confirmGrade", d.confirmGrade),
@@ -59,6 +68,8 @@ class SettingsStore(context: Context) {
             .putBoolean("voiceCommands", s.voiceCommands)
             .putString("commandLanguage", s.commandLanguage.name)
             .putFloat("speechRate", s.speechRate)
+            .putFloat("speechVolume", s.speechVolume)
+            .putString("otherAudio", s.otherAudio.name)
             .putBoolean("autoReveal", s.autoReveal)
             .putInt("thinkSeconds", s.thinkSeconds)
             .putBoolean("confirmGrade", s.confirmGrade)
