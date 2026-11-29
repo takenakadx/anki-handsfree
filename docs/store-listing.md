@@ -56,6 +56,17 @@ No personal data is collected or sent. No ads.
 
 This is an unofficial app that works with AnkiDroid. It is not affiliated with Anki (Ankitects Pty Ltd) or the AnkiDroid project. Anki is a registered trademark of Ankitects Pty Ltd.
 
+## 画像
+
+| 種類 | ファイル | サイズ |
+| --- | --- | --- |
+| アプリアイコン | [store/icon-512.png](store/icon-512.png) | 512×512 / 32bit PNG |
+| フィーチャーグラフィック（日本語） | [store/feature-graphic-ja.png](store/feature-graphic-ja.png) | 1024×500 |
+| フィーチャーグラフィック（英語） | [store/feature-graphic-en.png](store/feature-graphic-en.png) | 1024×500 |
+| スクリーンショット | 未作成（実機で撮影） | 縦長 2 枚以上 |
+
+元データ: [store/src/](store/src/)（アイコン SVG とフィーチャーグラフィックの HTML）
+
 ## カテゴリ
 
 教育
