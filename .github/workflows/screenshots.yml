@@ -44,5 +44,7 @@ jobs:
             echo "スクリーンショットに変更はありません"
           else
             git commit -m "ストア用スクリーンショットを更新"
+            # 撮影中に main が進んでいることがあるので、取り込んでから push する
+            git pull --rebase origin main
             git push
           fi
