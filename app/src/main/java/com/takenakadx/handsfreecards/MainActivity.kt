@@ -10,7 +10,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -21,6 +20,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.takenakadx.handsfreecards.anki.FlashCardsContract
 import com.takenakadx.handsfreecards.review.Phase
 import com.takenakadx.handsfreecards.review.ReviewViewModel
+import com.takenakadx.handsfreecards.ui.AppTheme
 import com.takenakadx.handsfreecards.ui.MainScreen
 import com.takenakadx.handsfreecards.ui.PermissionState
 import kotlinx.coroutines.launch
@@ -53,7 +53,7 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
-            MaterialTheme {
+            AppTheme {
                 MainScreen(
                     viewModel = viewModel,
                     permissions = permissionState,

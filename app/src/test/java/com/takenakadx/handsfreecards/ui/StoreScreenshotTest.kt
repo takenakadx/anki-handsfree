@@ -1,6 +1,5 @@
 package com.takenakadx.handsfreecards.ui
 
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
@@ -55,7 +54,7 @@ class StoreScreenshotTest {
     )
 
     private fun shoot(name: String, content: @Composable () -> Unit) {
-        compose.setContent { MaterialTheme { AppFrame { content() } } }
+        compose.setContent { AppTheme(darkTheme = false) { AppFrame { content() } } }
         compose.onRoot().captureRoboImage("../docs/store/screenshots/raw/$name.png")
     }
 

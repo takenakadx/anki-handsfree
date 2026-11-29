@@ -3,6 +3,7 @@ package com.takenakadx.handsfreecards.ui
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
@@ -339,8 +340,8 @@ internal fun ReviewScreen(state: UiState, onCommand: (VoiceCommand) -> Unit) {
 private fun GradeZones(volumeHint: Boolean, onGrade: (Grade) -> Unit) {
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(Modifier.weight(2f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            GradeButton(Grade.AGAIN, if (volumeHint) "音量 −" else null, 34, onGrade)
-            GradeButton(Grade.GOOD, if (volumeHint) "音量 ＋" else null, 34, onGrade)
+            GradeButton(Grade.AGAIN, if (volumeHint) "音量 −" else null, 30, onGrade)
+            GradeButton(Grade.GOOD, if (volumeHint) "音量 ＋" else null, 30, onGrade)
         }
         Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             GradeButton(Grade.HARD, null, 24, onGrade)
@@ -385,9 +386,11 @@ private fun BigButton(
         modifier = modifier,
         shape = RoundedCornerShape(16.dp),
         colors = ButtonDefaults.buttonColors(containerColor = color, contentColor = Color.White),
+        // 幅の狭い端末でも「もう一度」が 1 行に収まるよう、内側の余白を小さくする
+        contentPadding = PaddingValues(8.dp),
     ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(label, fontSize = labelSize.sp, fontWeight = FontWeight.Bold)
+            Text(label, fontSize = labelSize.sp, fontWeight = FontWeight.Bold, maxLines = 1, softWrap = false)
             if (sub != null) Text(sub, fontSize = 14.sp)
         }
     }
