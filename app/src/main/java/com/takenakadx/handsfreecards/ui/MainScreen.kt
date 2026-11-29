@@ -4,6 +4,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -74,22 +75,28 @@ fun MainScreen(
     onRequestMic: () -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        Column(Modifier.safeDrawingPadding().padding(16.dp)) {
-            when {
-                !permissions.allReady -> PermissionScreen(permissions, onRequestPermissions)
-                state.phase == Phase.IDLE || state.phase == Phase.FINISHED -> HomeScreen(
-                    state = state,
-                    onSelectDeck = viewModel::selectDeck,
-                    onReload = viewModel::loadDecks,
-                    onStart = viewModel::start,
-                    onSettings = viewModel::updateSettings,
-                    micGranted = permissions.micGranted,
-                    onRequestMic = onRequestMic,
-                )
-                else -> ReviewScreen(state, onCommand = viewModel::sendCommand)
-            }
+    AppFrame {
+        when {
+            !permissions.allReady -> PermissionScreen(permissions, onRequestPermissions)
+            state.phase == Phase.IDLE || state.phase == Phase.FINISHED -> HomeScreen(
+                state = state,
+                onSelectDeck = viewModel::selectDeck,
+                onReload = viewModel::loadDecks,
+                onStart = viewModel::start,
+                onSettings = viewModel::updateSettings,
+                micGranted = permissions.micGranted,
+                onRequestMic = onRequestMic,
+            )
+            else -> ReviewScreen(state, onCommand = viewModel::sendCommand)
         }
+    }
+}
+
+/** 全画面共通の外枠（背景と余白） */
+@Composable
+internal fun AppFrame(content: @Composable ColumnScope.() -> Unit) {
+    Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
+        Column(Modifier.safeDrawingPadding().padding(16.dp), content = content)
     }
 }
 
@@ -118,7 +125,7 @@ private fun Check(label: String, ok: Boolean) {
 }
 
 @Composable
-private fun HomeScreen(
+internal fun HomeScreen(
     state: UiState,
     onSelectDeck: (Long) -> Unit,
     onReload: () -> Unit,
@@ -126,8 +133,9 @@ private fun HomeScreen(
     onSettings: ((Settings) -> Settings) -> Unit,
     micGranted: Boolean,
     onRequestMic: () -> Unit,
+    initialShowSettings: Boolean = false,
 ) {
-    var showSettings by remember { mutableStateOf(false) }
+    var showSettings by remember { mutableStateOf(initialShowSettings) }
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Text("デッキを選択", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
@@ -244,7 +252,7 @@ private fun LanguagePicker(label: String, value: SpeechLanguage, onSelect: (Spee
 }
 
 @Composable
-private fun ReviewScreen(state: UiState, onCommand: (VoiceCommand) -> Unit) {
+internal fun ReviewScreen(state: UiState, onCommand: (VoiceCommand) -> Unit) {
     val haptic = LocalHapticFeedback.current
     val send: (VoiceCommand) -> Unit = { cmd ->
         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
