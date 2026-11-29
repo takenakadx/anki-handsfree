@@ -1,4 +1,4 @@
-# Anki ハンズフリー
+# 聞き流し暗記カード（Hands-free Flashcards）
 
 AnkiDroid のカードを **読み上げ** て、画面いっぱいの **大きなボタン** で評価できる Android アプリです。
 散歩中・通勤中など、画面をじっと見たり声を出したりせずに Anki の復習を進められます。
@@ -102,13 +102,29 @@ TextToSpeech ◀── Speaker ◀── ReviewViewModel（学習ループ）◀
 | `review/ReviewViewModel.kt` | 出題 → 読み上げ → 聞き取り → 評価 のループ |
 | `ui/MainScreen.kt` | Jetpack Compose の画面（大きな評価ボタン・設定） |
 
+## Google Play での公開
+
+- パッケージ ID: `com.takenakadx.handsfreecards`
+- ストア掲載文の下書き: [docs/store-listing.md](docs/store-listing.md)
+- プライバシーポリシー: [docs/privacy-policy.md](docs/privacy-policy.md)
+- 署名付き AAB: GitHub Actions の `release` ジョブが作成します（下記の Secrets が必要）
+
+| Secret | 内容 |
+| --- | --- |
+| `RELEASE_KEYSTORE_BASE64` | アップロード鍵（.jks）を base64 にしたもの |
+| `RELEASE_KEYSTORE_PASSWORD` | キーストアのパスワード |
+| `RELEASE_KEY_ALIAS` | 鍵のエイリアス |
+| `RELEASE_KEY_PASSWORD` | 鍵のパスワード |
+
+本アプリは AnkiDroid に対応した非公式アプリであり、Anki（Ankitects Pty Ltd）および AnkiDroid の開発元とは関係ありません。
+
 ## ビルド
 
 - Android Studio (Ladybug 以降) で開いて実行
 - またはコマンドラインで `./gradlew assembleDebug`
 - テスト: `./gradlew test`
 
-要件: minSdk 26 (Android 8.0) / targetSdk 35 / AnkiDroid 2.x 以降
+要件: minSdk 26 (Android 8.0) / targetSdk 36 / AnkiDroid 2.x 以降
 
 ## 今後のアイデア
 

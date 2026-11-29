@@ -1,8 +1,8 @@
-package com.takenakadx.ankihandsfree
+package com.takenakadx.handsfreecards
 
-import com.takenakadx.ankihandsfree.review.Grade
-import com.takenakadx.ankihandsfree.voice.VoiceCommand
-import com.takenakadx.ankihandsfree.voice.VoiceCommandParser
+import com.takenakadx.handsfreecards.review.Grade
+import com.takenakadx.handsfreecards.voice.VoiceCommand
+import com.takenakadx.handsfreecards.voice.VoiceCommandParser
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test

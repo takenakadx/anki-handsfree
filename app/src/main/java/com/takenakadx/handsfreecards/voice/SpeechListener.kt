@@ -1,4 +1,4 @@
-package com.takenakadx.ankihandsfree.voice
+package com.takenakadx.handsfreecards.voice
 
 import android.content.Context
 import android.content.Intent

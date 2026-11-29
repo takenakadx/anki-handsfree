@@ -1,4 +1,4 @@
-package com.takenakadx.ankihandsfree
+package com.takenakadx.handsfreecards
 
 import android.Manifest
 import android.content.pm.PackageManager
@@ -18,11 +18,11 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import com.takenakadx.ankihandsfree.anki.FlashCardsContract
-import com.takenakadx.ankihandsfree.review.Phase
-import com.takenakadx.ankihandsfree.review.ReviewViewModel
-import com.takenakadx.ankihandsfree.ui.MainScreen
-import com.takenakadx.ankihandsfree.ui.PermissionState
+import com.takenakadx.handsfreecards.anki.FlashCardsContract
+import com.takenakadx.handsfreecards.review.Phase
+import com.takenakadx.handsfreecards.review.ReviewViewModel
+import com.takenakadx.handsfreecards.ui.MainScreen
+import com.takenakadx.handsfreecards.ui.PermissionState
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {

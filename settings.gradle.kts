@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "AnkiHandsFree"
+rootProject.name = "HandsFreeFlashcards"
 include(":app")

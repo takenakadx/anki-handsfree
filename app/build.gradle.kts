@@ -5,19 +5,34 @@ plugins {
 }
 
 android {
-    namespace = "com.takenakadx.ankihandsfree"
-    compileSdk = 35
+    namespace = "com.takenakadx.handsfreecards"
+    compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.takenakadx.ankihandsfree"
+        applicationId = "com.takenakadx.handsfreecards"
         minSdk = 26
-        targetSdk = 35
-        versionCode = 1
-        versionName = "0.1.0"
+        targetSdk = 36
+        // CI では -PversionCode=<実行番号> で毎回増やす（Google Play は同じ versionCode を再アップロードできない）
+        versionCode = (findProperty("versionCode") as String?)?.toInt() ?: 1
+        versionName = "1.0.0"
+    }
+
+    // リリース署名の鍵は環境変数から読む（GitHub Actions の Secrets で渡す。リポジトリには置かない）
+    val releaseKeystore = System.getenv("RELEASE_KEYSTORE_PATH")
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("RELEASE_KEY_ALIAS")
+                keyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+            }
+        }
     }
 
     buildTypes {
         release {
+            if (releaseKeystore != null) signingConfig = signingConfigs.getByName("release")
             isMinifyEnabled = false
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }

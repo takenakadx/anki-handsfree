@@ -1,6 +1,6 @@
-package com.takenakadx.ankihandsfree.voice
+package com.takenakadx.handsfreecards.voice
 
-import com.takenakadx.ankihandsfree.review.Grade
+import com.takenakadx.handsfreecards.review.Grade
 
 sealed interface VoiceCommand {
     data object ShowAnswer : VoiceCommand

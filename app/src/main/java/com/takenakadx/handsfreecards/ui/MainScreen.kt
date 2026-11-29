@@ -1,4 +1,4 @@
-package com.takenakadx.ankihandsfree.ui
+package com.takenakadx.handsfreecards.ui
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -42,17 +42,19 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.takenakadx.ankihandsfree.review.Grade
-import com.takenakadx.ankihandsfree.review.Phase
-import com.takenakadx.ankihandsfree.review.ReviewViewModel
-import com.takenakadx.ankihandsfree.review.Settings
-import com.takenakadx.ankihandsfree.review.SpeechLanguage
-import com.takenakadx.ankihandsfree.review.UiState
-import com.takenakadx.ankihandsfree.voice.VoiceCommand
+import com.takenakadx.handsfreecards.R
+import com.takenakadx.handsfreecards.review.Grade
+import com.takenakadx.handsfreecards.review.Phase
+import com.takenakadx.handsfreecards.review.ReviewViewModel
+import com.takenakadx.handsfreecards.review.Settings
+import com.takenakadx.handsfreecards.review.SpeechLanguage
+import com.takenakadx.handsfreecards.review.UiState
+import com.takenakadx.handsfreecards.voice.VoiceCommand
 import kotlin.math.roundToInt
 
 data class PermissionState(
@@ -94,8 +96,12 @@ fun MainScreen(
 @Composable
 private fun PermissionScreen(p: PermissionState, onRequest: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        Text("Anki ハンズフリー", style = MaterialTheme.typography.headlineMedium)
+        Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineMedium)
         Text("AnkiDroid のカードを読み上げ、画面の大きなボタンで評価できます。使うには次の準備が必要です。")
+        Text(
+            "※ このアプリは AnkiDroid 対応の非公式アプリで、Anki・AnkiDroid の開発元とは関係ありません。",
+            style = MaterialTheme.typography.bodySmall,
+        )
         Check("AnkiDroid がインストールされている", p.ankiInstalled)
         Check("AnkiDroid のデータへのアクセス許可", p.ankiGranted)
         if (p.ankiInstalled) {

@@ -26,5 +26,46 @@ jobs:
 
       - uses: actions/upload-artifact@v4
         with:
-          name: anki-handsfree-debug-apk
+          name: debug-apk
           path: app/build/outputs/apk/debug/*.apk
+
+  # Google Play 用の署名付き AAB。署名鍵の Secrets が登録されているときだけ作る。
+  release:
+    runs-on: ubuntu-latest
+    if: github.event_name != 'pull_request'
+    env:
+      HAS_KEYSTORE: ${{ secrets.RELEASE_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.HAS_KEYSTORE == 'true'
+
+      - uses: actions/setup-java@v4
+        if: env.HAS_KEYSTORE == 'true'
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+        if: env.HAS_KEYSTORE == 'true'
+
+      - name: Build signed release AAB
+        if: env.HAS_KEYSTORE == 'true'
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          export RELEASE_KEYSTORE_PATH="$RUNNER_TEMP/release.jks"
+          echo "$RELEASE_KEYSTORE_BASE64" | base64 --decode > "$RELEASE_KEYSTORE_PATH"
+          ./gradlew bundleRelease -PversionCode=${{ github.run_number }} --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        if: env.HAS_KEYSTORE == 'true'
+        with:
+          name: release-aab
+          path: app/build/outputs/bundle/release/*.aab
+
+      - name: Skip (no signing key)
+        if: env.HAS_KEYSTORE != 'true'
+        run: echo "RELEASE_KEYSTORE_BASE64 が未登録のため、署名付き AAB の作成をスキップしました。"

@@ -1,4 +1,4 @@
-package com.takenakadx.ankihandsfree.anki
+package com.takenakadx.handsfreecards.anki
 
 import android.content.ContentResolver
 import android.content.ContentValues

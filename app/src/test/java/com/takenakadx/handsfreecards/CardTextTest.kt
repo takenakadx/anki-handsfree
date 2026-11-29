@@ -1,6 +1,6 @@
-package com.takenakadx.ankihandsfree
+package com.takenakadx.handsfreecards
 
-import com.takenakadx.ankihandsfree.anki.CardText
+import com.takenakadx.handsfreecards.anki.CardText
 import org.junit.Assert.assertEquals
 import org.junit.Test
 

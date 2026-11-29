@@ -1,4 +1,4 @@
-package com.takenakadx.ankihandsfree.review
+package com.takenakadx.handsfreecards.review
 
 import android.Manifest
 import android.app.Application
@@ -6,14 +6,14 @@ import android.content.pm.PackageManager
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.takenakadx.ankihandsfree.anki.AnkiDroidRepository
-import com.takenakadx.ankihandsfree.anki.CardText
-import com.takenakadx.ankihandsfree.anki.Deck
-import com.takenakadx.ankihandsfree.anki.DueCard
-import com.takenakadx.ankihandsfree.voice.SpeechListener
-import com.takenakadx.ankihandsfree.voice.Speaker
-import com.takenakadx.ankihandsfree.voice.VoiceCommand
-import com.takenakadx.ankihandsfree.voice.VoiceCommandParser
+import com.takenakadx.handsfreecards.anki.AnkiDroidRepository
+import com.takenakadx.handsfreecards.anki.CardText
+import com.takenakadx.handsfreecards.anki.Deck
+import com.takenakadx.handsfreecards.anki.DueCard
+import com.takenakadx.handsfreecards.voice.SpeechListener
+import com.takenakadx.handsfreecards.voice.Speaker
+import com.takenakadx.handsfreecards.voice.VoiceCommand
+import com.takenakadx.handsfreecards.voice.VoiceCommandParser
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable

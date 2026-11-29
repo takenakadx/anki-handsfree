@@ -1,4 +1,4 @@
-package com.takenakadx.ankihandsfree.review
+package com.takenakadx.handsfreecards.review
 
 /** Anki の 4 段階評価。 */
 enum class Grade(val label: String) {

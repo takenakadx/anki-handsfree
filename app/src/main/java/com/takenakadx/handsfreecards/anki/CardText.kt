@@ -1,4 +1,4 @@
-package com.takenakadx.ankihandsfree.anki
+package com.takenakadx.handsfreecards.anki
 
 /**
  * Anki のカード HTML を読み上げ用のプレーンテキストに変換する。

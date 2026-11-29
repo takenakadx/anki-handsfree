@@ -1,4 +1,4 @@
-package com.takenakadx.ankihandsfree.review
+package com.takenakadx.handsfreecards.review
 
 import android.content.Context
 import java.util.Locale
