@@ -106,7 +106,7 @@ TextToSpeech ◀── Speaker ◀── ReviewViewModel（学習ループ）◀
 
 - パッケージ ID: `com.takenakadx.handsfreecards`
 - ストア掲載文の下書き: [docs/store-listing.md](docs/store-listing.md)
-- プライバシーポリシー: [docs/privacy-policy.md](docs/privacy-policy.md)
+- プライバシーポリシー: [docs/privacy-policy/index.html](docs/privacy-policy/index.html)（公開用リポジトリにコピーして GitHub Pages で公開）
 - 署名付き AAB: GitHub Actions の `release` ジョブが作成します（下記の Secrets が必要）
 
 | Secret | 内容 |
