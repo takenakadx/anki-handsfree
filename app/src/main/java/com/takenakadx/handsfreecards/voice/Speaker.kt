@@ -50,7 +50,7 @@ class Speaker(context: Context) {
             engine = TextToSpeech(appContext) { status ->
                 if (status == TextToSpeech.SUCCESS) {
                     engine!!.setOnUtteranceProgressListener(listener)
-                    engine.setAudioAttributes(attributes)
+                    engine!!.setAudioAttributes(attributes)
                     tts = engine
                     cont.resume(true)
                 } else {
