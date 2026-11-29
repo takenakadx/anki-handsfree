@@ -13,7 +13,7 @@ const captions = {
     ['01_question', '読み上げを聞いて、思い出す', '画面のどこをタップしても答えへ'],
     ['02_answer', '大きなボタンと音量キーで評価', '画面を見なくても押せる。間違えたら「戻す」'],
     ['03_home', 'AnkiDroid のデッキで復習', '結果はそのまま AnkiDroid に保存'],
-    ['04_settings', '問題と答えで読み上げ言語を設定', '読み上げ速度・音量キー操作も選べる'],
+    ['04_settings', '問題と答えで読み上げ言語を設定', '速度・音量、読み上げ中の音楽の扱いも選べる'],
   ],
   en: [
     ['01_question', 'Listen, then recall', 'Tap anywhere to hear the answer'],
