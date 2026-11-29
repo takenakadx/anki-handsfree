@@ -41,7 +41,9 @@ p{font-size:36px;margin:0;opacity:.92}
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
-  for (const [lang, items] of Object.entries(captions)) {
+  // 今は日本語のストアページだけ。英語も作るときは LANGS=ja,en を付けて実行する
+  const langs = (process.env.LANGS || 'ja').split(',');
+  for (const [lang, items] of Object.entries(captions).filter(([l]) => langs.includes(l))) {
     const out = path.join(root, 'screenshots', lang);
     fs.mkdirSync(out, { recursive: true });
     for (const [name, title, sub] of items) {

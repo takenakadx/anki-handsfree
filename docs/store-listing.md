@@ -1,14 +1,17 @@
 # Google Play ストア掲載情報（下書き）
 
+> 最初は **日本語のストアページのみ** で公開する（アプリの画面が日本語のみのため）。
+> 英語の文面は将来アプリを英語対応したとき用に残している。
+
 ## アプリ名（30 文字以内）
 
 - 日本語: 聞き流し暗記カード
-- English: Hands-free Flashcards
+- English: Hands-free Flashcards（将来用）
 
 ## 簡単な説明（80 文字以内）
 
 - 日本語: AnkiDroid のカードを読み上げ、大きなボタンや音量キーで評価。散歩中も復習できます。
-- English: Hear AnkiDroid cards read aloud; grade with big buttons or volume keys.
+- English（将来用）: Hear AnkiDroid cards read aloud; grade with big buttons or volume keys.
 
 ## 詳しい説明
 
@@ -34,7 +37,7 @@ AnkiDroid（無料）のインストールが必要です。
 
 ※ 本アプリは AnkiDroid に対応した非公式アプリであり、Anki（Ankitects Pty Ltd）および AnkiDroid の開発元とは関係ありません。Anki は Ankitects Pty Ltd の登録商標です。
 
-### English
+### English（将来用・今は使わない）
 
 Review your AnkiDroid decks almost without looking at the screen.
 The app reads each card aloud and lets you grade it with big full-screen buttons or the volume keys — perfect for walks, commutes and chores.
@@ -62,9 +65,7 @@ This is an unofficial app that works with AnkiDroid. It is not affiliated with A
 | --- | --- | --- |
 | アプリアイコン | [store/icon-512.png](store/icon-512.png) | 512×512 / 32bit PNG |
 | フィーチャーグラフィック（日本語） | [store/feature-graphic-ja.png](store/feature-graphic-ja.png) | 1024×500 |
-| フィーチャーグラフィック（英語） | [store/feature-graphic-en.png](store/feature-graphic-en.png) | 1024×500 |
 | スクリーンショット（日本語） | [store/screenshots/ja/](store/screenshots/ja/) | 1080×1920 × 4 枚 |
-| スクリーンショット（英語） | [store/screenshots/en/](store/screenshots/en/) | 1080×1920 × 4 枚（アプリ画面は日本語のまま） |
 
 元データ: [store/src/](store/src/)（アイコン SVG、フィーチャーグラフィックの HTML、スクリーンショットの説明文スクリプト）
 
