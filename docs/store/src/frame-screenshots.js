@@ -17,7 +17,7 @@ const captions = {
   ],
   en: [
     ['01_question', 'Listen, then recall', 'Tap anywhere to hear the answer'],
-    ['02_answer', 'Grade with big buttons or volume keys', 'No need to look. Made a mistake? Undo'],
+    ['02_answer', 'Big buttons or volume keys', 'No need to look. Made a mistake? Undo'],
     ['03_home', 'Review your AnkiDroid decks', 'Results are saved straight to AnkiDroid'],
     ['04_settings', 'Separate voices for front and back', 'Speech rate and volume-key control, too'],
   ],
@@ -28,14 +28,14 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden}
 body{background:linear-gradient(160deg,#14917F,#0C6A5C);font-family:'Noto Sans CJK JP','Noto Sans JP',sans-serif;color:#fff;
   display:flex;flex-direction:column;align-items:center}
 .t{text-align:center;padding:110px 60px 0;height:300px;box-sizing:border-box}
-h1{font-size:68px;margin:0 0 22px;line-height:1.25}
-p{font-size:38px;margin:0;opacity:.92}
+h1{font-size:60px;margin:0 0 22px;line-height:1.25;white-space:nowrap}
+p{font-size:36px;margin:0;opacity:.92}
 .phone{margin-top:40px;width:800px;height:1422px;border-radius:56px;background:#0b1f1b;padding:18px;box-sizing:content-box;
   box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .phone img{width:800px;height:1422px;border-radius:40px;display:block;object-fit:cover;object-position:top}
 </style></head><body>
 <div class="t"><h1>${title}</h1><p>${sub}</p></div>
-<div class="phone"><img src="file://${img}"></div>
+<div class="phone"><img src="data:image/png;base64,${fs.readFileSync(img).toString('base64')}"></div>
 </body></html>`;
 
 (async () => {

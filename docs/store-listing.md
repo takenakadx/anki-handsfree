@@ -63,9 +63,14 @@ This is an unofficial app that works with AnkiDroid. It is not affiliated with A
 | アプリアイコン | [store/icon-512.png](store/icon-512.png) | 512×512 / 32bit PNG |
 | フィーチャーグラフィック（日本語） | [store/feature-graphic-ja.png](store/feature-graphic-ja.png) | 1024×500 |
 | フィーチャーグラフィック（英語） | [store/feature-graphic-en.png](store/feature-graphic-en.png) | 1024×500 |
-| スクリーンショット | 未作成（実機で撮影） | 縦長 2 枚以上 |
+| スクリーンショット（日本語） | [store/screenshots/ja/](store/screenshots/ja/) | 1080×1920 × 4 枚 |
+| スクリーンショット（英語） | [store/screenshots/en/](store/screenshots/en/) | 1080×1920 × 4 枚（アプリ画面は日本語のまま） |
 
-元データ: [store/src/](store/src/)（アイコン SVG とフィーチャーグラフィックの HTML）
+元データ: [store/src/](store/src/)（アイコン SVG、フィーチャーグラフィックの HTML、スクリーンショットの説明文スクリプト）
+
+スクリーンショットの作り直し:
+1. 画面のコードを変えて push すると、GitHub Actions が `store/screenshots/raw/` を撮り直してコミットする
+2. `NODE_PATH=$(npm root -g) node docs/store/src/frame-screenshots.js` で説明文付きの画像を作る
 
 ## カテゴリ
 
