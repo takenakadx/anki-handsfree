@@ -31,8 +31,8 @@ class StoreScreenshotTest {
     val compose = createComposeRule()
 
     private val settings = Settings(
-        questionLanguage = SpeechLanguage.ENGLISH,
-        answerLanguage = SpeechLanguage.JAPANESE,
+        questionLanguage = SpeechLanguage.AUTO,
+        answerLanguage = SpeechLanguage.AUTO,
         volumeKeys = true,
         autoReveal = false,
         confirmGrade = true,

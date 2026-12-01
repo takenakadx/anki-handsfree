@@ -5,6 +5,8 @@ import com.takenakadx.handsfreecards.voice.OtherAudio
 import java.util.Locale
 
 enum class SpeechLanguage(val label: String, val locale: Locale) {
+    /** カードの文字から判定する（[LanguageDetector]）。読み上げ言語の設定でだけ使う */
+    AUTO("自動", Locale.JAPAN),
     JAPANESE("日本語", Locale.JAPAN),
     ENGLISH("英語", Locale.US),
     CHINESE("中国語", Locale.SIMPLIFIED_CHINESE),
@@ -15,10 +17,10 @@ enum class SpeechLanguage(val label: String, val locale: Locale) {
 }
 
 data class Settings(
-    /** 表面（問題）を読み上げる言語 */
-    val questionLanguage: SpeechLanguage = SpeechLanguage.ENGLISH,
-    /** 裏面（答え）を読み上げる言語 */
-    val answerLanguage: SpeechLanguage = SpeechLanguage.JAPANESE,
+    /** 表面（問題）を読み上げる言語。AUTO ならカードの文字から判定 */
+    val questionLanguage: SpeechLanguage = SpeechLanguage.AUTO,
+    /** 裏面（答え）を読み上げる言語。AUTO ならカードの文字から判定 */
+    val answerLanguage: SpeechLanguage = SpeechLanguage.AUTO,
     /** 学習中は音量ボタンで操作する（上: 答え → 正解 / 下: もう一度） */
     val volumeKeys: Boolean = true,
     /** 画面のボタンに加えて、音声コマンドでも操作する */
@@ -42,6 +44,7 @@ class SettingsStore(context: Context) {
     private val prefs = context.applicationContext.getSharedPreferences("settings", Context.MODE_PRIVATE)
 
     fun load(): Settings {
+        migrate()
         val d = Settings()
         return Settings(
             questionLanguage = lang("questionLanguage", d.questionLanguage),
@@ -73,6 +76,19 @@ class SettingsStore(context: Context) {
             .putBoolean("autoReveal", s.autoReveal)
             .putInt("thinkSeconds", s.thinkSeconds)
             .putBoolean("confirmGrade", s.confirmGrade)
+            .apply()
+    }
+
+    /**
+     * 以前は問題 = 英語 / 答え = 日本語 が初期値で、日本語のデッキが英語で読まれていた。
+     * 読み上げ言語に「自動」を追加したので、保存済みの設定も一度だけ「自動」に切り替える。
+     */
+    private fun migrate() {
+        if (prefs.getInt("version", 1) >= 2) return
+        prefs.edit()
+            .putString("questionLanguage", SpeechLanguage.AUTO.name)
+            .putString("answerLanguage", SpeechLanguage.AUTO.name)
+            .putInt("version", 2)
             .apply()
     }
 

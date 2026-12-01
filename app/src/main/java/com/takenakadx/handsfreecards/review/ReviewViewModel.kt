@@ -63,6 +63,8 @@ private class PendingAnswer(
     val card: DueCard,
     val question: String,
     val answer: String,
+    val questionLanguage: SpeechLanguage,
+    val answerLanguage: SpeechLanguage,
     val grade: Grade,
     val elapsedMs: Long,
 )
@@ -227,12 +229,17 @@ class ReviewViewModel(app: Application) : AndroidViewModel(app) {
             val card: DueCard
             val question: String
             val answer: String
+            // 読み上げ言語（設定が「自動」ならカードの文字から決める）
+            val questionLanguage: SpeechLanguage
+            val answerLanguage: SpeechLanguage
             val back = restored
             restored = null
             if (back != null) {
                 card = back.card
                 question = back.question
                 answer = back.answer
+                questionLanguage = back.questionLanguage
+                answerLanguage = back.answerLanguage
             } else {
                 _state.update { it.copy(phase = Phase.LOADING, question = "", answer = "", heard = "") }
                 // 保留中のカードはまだ AnkiDroid では未回答なので、それ以外の次のカードを選ぶ
@@ -251,8 +258,16 @@ class ReviewViewModel(app: Application) : AndroidViewModel(app) {
                 }
                 card = next
                 val content = repo.cardContent(card)
-                question = CardText.toSpeech(content.questionHtml, blankWord(cfg().questionLanguage))
-                answer = CardText.answerOnly(content.answerHtml, content.questionHtml, blankWord(cfg().answerLanguage))
+                questionLanguage = LanguageDetector.resolve(
+                    cfg().questionLanguage,
+                    CardText.toSpeech(content.questionHtml, blankWord = ""),
+                )
+                answerLanguage = LanguageDetector.resolve(
+                    cfg().answerLanguage,
+                    CardText.answerOnly(content.answerHtml, content.questionHtml, blankWord = ""),
+                )
+                question = CardText.toSpeech(content.questionHtml, blankWord(questionLanguage))
+                answer = CardText.answerOnly(content.answerHtml, content.questionHtml, blankWord(answerLanguage))
             }
             val startedAt = System.currentTimeMillis()
 
@@ -273,7 +288,7 @@ class ReviewViewModel(app: Application) : AndroidViewModel(app) {
                 speakText = question
                 questionLoop@ while (true) {
                     val timeout = if (cfg().autoReveal) cfg().thinkSeconds * 1000L else null
-                    when (val cmd = speakAndAwait(speakText, cfg().questionLanguage, timeout)) {
+                    when (val cmd = speakAndAwait(speakText, questionLanguage, timeout)) {
                         VoiceCommand.ShowAnswer -> break@questionLoop
                         VoiceCommand.Repeat -> speakText = question
                         VoiceCommand.Stop -> return say("終了します。")
@@ -292,7 +307,7 @@ class ReviewViewModel(app: Application) : AndroidViewModel(app) {
                 _state.update { it.copy(phase = Phase.ANSWER, question = question, answer = answer) }
                 speakText = answer
                 answerLoop@ while (true) {
-                    when (val cmd = speakAndAwait(speakText, cfg().answerLanguage, null)) {
+                    when (val cmd = speakAndAwait(speakText, answerLanguage, null)) {
                         is VoiceCommand.Answer -> { grade = cmd.grade; break@answerLoop }
                         VoiceCommand.Repeat, VoiceCommand.ShowAnswer -> speakText = answer
                         VoiceCommand.Stop -> return say("終了します。")
@@ -308,7 +323,9 @@ class ReviewViewModel(app: Application) : AndroidViewModel(app) {
             // 前のカードを確定し、このカードを保留にする（次のカードの間は「戻す」で取り消せる）
             val g = grade!!
             commitPending()
-            pending = PendingAnswer(card, question, answer, g, System.currentTimeMillis() - startedAt)
+            pending = PendingAnswer(
+                card, question, answer, questionLanguage, answerLanguage, g, System.currentTimeMillis() - startedAt,
+            )
             _state.update { it.copy(reviewedCount = it.reviewedCount + 1, canUndo = true) }
             if (cfg().confirmGrade) say(g.label)
         }

@@ -193,6 +193,12 @@ private fun SettingsPanel(
     ) {
         LanguagePicker("問題の読み上げ言語", s.questionLanguage) { l -> onChange { it.copy(questionLanguage = l) } }
         LanguagePicker("答えの読み上げ言語", s.answerLanguage) { l -> onChange { it.copy(answerLanguage = l) } }
+        if (s.questionLanguage == SpeechLanguage.AUTO || s.answerLanguage == SpeechLanguage.AUTO) {
+            Text(
+                "「自動」はカードの文字（かな・漢字・ハングル・アルファベット）から読み上げる言語を選びます。",
+                style = MaterialTheme.typography.bodySmall,
+            )
+        }
         Text("読み上げ速度: ${"%.1f".format(s.speechRate)}x")
         Slider(
             value = s.speechRate,
@@ -244,7 +250,11 @@ private fun SettingsPanel(
             onChange { it.copy(voiceCommands = v) }
         }
         if (s.voiceCommands) {
-            LanguagePicker("音声コマンドの言語", s.commandLanguage) { l -> onChange { it.copy(commandLanguage = l) } }
+            LanguagePicker(
+                "音声コマンドの言語",
+                s.commandLanguage,
+                options = SpeechLanguage.entries - SpeechLanguage.AUTO,
+            ) { l -> onChange { it.copy(commandLanguage = l) } }
             Text(
                 "「答え」で裏面、「もう一度 / 難しい / 正解 / 簡単」で評価、「繰り返して」で再読み上げ、「終了」で終わります。",
                 style = MaterialTheme.typography.bodySmall,
@@ -265,13 +275,18 @@ private fun SwitchRow(label: String, checked: Boolean, onChange: (Boolean) -> Un
 }
 
 @Composable
-private fun LanguagePicker(label: String, value: SpeechLanguage, onSelect: (SpeechLanguage) -> Unit) {
+private fun LanguagePicker(
+    label: String,
+    value: SpeechLanguage,
+    options: List<SpeechLanguage> = SpeechLanguage.entries,
+    onSelect: (SpeechLanguage) -> Unit,
+) {
     var open by remember { mutableStateOf(false) }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(label, Modifier.weight(1f))
         OutlinedButton(onClick = { open = true }) { Text(value.label) }
         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-            SpeechLanguage.entries.forEach { lang ->
+            options.forEach { lang ->
                 DropdownMenuItem(text = { Text(lang.label) }, onClick = { onSelect(lang); open = false })
             }
         }
