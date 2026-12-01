@@ -24,8 +24,11 @@ object LanguageDetector {
                 Character.UnicodeBlock.HIRAGANA,
                 Character.UnicodeBlock.KATAKANA,
                 Character.UnicodeBlock.KATAKANA_PHONETIC_EXTENSIONS,
-                Character.UnicodeBlock.HALFWIDTH_AND_FULLWIDTH_FORMS,
-                -> if (ch in 'ｦ'..'ﾟ') kana++ else if (ch.isLetter()) latin++
+                -> kana++
+
+                // 半角カナと全角英字が同じブロックに入っている
+                Character.UnicodeBlock.HALFWIDTH_AND_FULLWIDTH_FORMS ->
+                    if (ch in 'ｦ'..'ﾟ') kana++ else if (ch.isLetter()) latin++
 
                 Character.UnicodeBlock.HANGUL_SYLLABLES,
                 Character.UnicodeBlock.HANGUL_JAMO,
